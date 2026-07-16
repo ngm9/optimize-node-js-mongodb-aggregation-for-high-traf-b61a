@@ -1,0 +1,19 @@
+{
+  "name": "review-aggregation-optimizer",
+  "version": "1.0.0",
+  "description": "Optimize Node.js/MongoDB backend for e-commerce product review analytics.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "mongodb": "^5.7.0",
+    "joi": "^17.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  },
+  "author": "Technical Architect"
+}

@@ -1,0 +1,30 @@
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: mongodb
+    command: mongod --auth --bind_ip_all
+    ports:
+      - '27017:27017'
+    volumes:
+      - /root/task/mongodb-data:/data/db
+      - /root/task/seed_database.js:/docker-entrypoint-initdb.d/seed_database.js:ro
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: reviewUser
+      MONGO_INITDB_ROOT_PASSWORD: reviewPass
+      MONGO_INITDB_DATABASE: reviews_db
+    networks:
+      - review-net
+  api:
+    build:
+      context: /root/task/
+      dockerfile: Dockerfile
+    container_name: review-api
+    depends_on:
+      - mongodb
+    ports:
+      - '3000:3000'
+    networks:
+      - review-net
+networks:
+  review-net:
+    driver: bridge
